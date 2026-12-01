@@ -66,16 +66,20 @@ Sortida:
 
 
 def tax_calculation_group_1(value: int):
-    # Write here your code
+    tax_percent = 19
+    tax_value = value * tax_percent / 100
+    return tax_value
     pass
 
 
 def tax_calculation_global(value: int):
-    # Write here your code
+    tax_percent = 24
+    tax_value = value * tax_percent / 100
+    return tax_value
     pass
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
-# print(f"The taxes for group global: {tax_calculation_global(500)}")
-# print(f"The taxes for group 1: {tax_calculation_group_1(500)}")
+print(f"The taxes for group global: {tax_calculation_global(500)}")
+print(f"The taxes for group 1: {tax_calculation_group_1(500)}")
