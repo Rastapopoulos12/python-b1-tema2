@@ -60,9 +60,21 @@ L'any a comprovar serà '2000', de manera que:
 """
 
 
-def check_leap_year(
-    year):
-    # Write here your code
+def check_leap_year(year):
+    bisiesto = False  # Inicializamos suponiendo que no es bisiesto
+    if year % 400 == 0:  # Si es múltiplo de 400, es bisiesto sin más.
+        bisiesto = True
+    elif year % 100 == 0:  # Si lo es pero si de 100, no es bisiesto.
+        bisiesto = False
+    elif year % 4 == 0:  # Si tampoco lo es pero sí de 4, es bisiesto.
+        bisiesto = True
+    else:  # Si no es múltiplo de ninguno de estos, no es bisiesto.
+        bisiesto = False
+    if bisiesto == True:
+        print(f"El año {year} es bisiesto")
+    else:
+        print(f"El año {year} NO es bisiesto")
+    return(bisiesto)
     pass
 
 
@@ -72,4 +84,4 @@ def check_leap_year(
 # Si vols provar el teu codi, descomenta les línies següents i executa
 # l'script
 
-# print(check_leap_year(2000))
+print(check_leap_year(2000))

@@ -47,9 +47,16 @@ Exemple:
 """
 
 
+"""
+Aquí calculamos el área de un triángulo con la base y la altura.
+Primero, comprobamos que ambos números sean positivos.
+Después, realizamos la operación.
+"""
 def triangle_area_calculate(
     base, height):
-    # Write here your code
+    assert base > 0 and height > 0 , "Please input positive numbers only."
+    area = base * height / 2
+    return area
     pass
 
 
@@ -59,4 +66,4 @@ def triangle_area_calculate(
 # Si vols provar el teu codi, descomenta les línies següents i executa
 # l'scrip
 
-# print(triangle_area_calculate(33, 45))
+print(triangle_area_calculate(33, 45))
