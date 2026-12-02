@@ -67,13 +67,32 @@ Exemple:
 
 
 def calculate_max_and_min(list_numbers):
-    # Write here your code
-    pass
+    try: 
+        for i in list_numbers:  # Iteramos sobre la lista buscando elementos \
+                                # vacíos o strings.                                
+            if isinstance(i, str) or i == None:
+                raise TypeError("This list is not all numbers!")
+
+        max, min = list_numbers[0], list_numbers[0]  # Inicializamos max y min
+        print(f"El primer máximo es {max} y el primer mínimo es {min}.")
+        for i in list_numbers: # Volvemos a iterar, ahora comparando valores.
+            if i > max:
+                max = i
+                print(f"El nuevo máximo es {max}.")
+            elif i < min:
+                min = i
+                print(f"El nuevo mínimo es {min}.")
+            else:
+                pass
+        return (min, max)
+        pass
+    except Exception:
+        print("FUCK")
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
 
-# print(
-#     "\nResult: ", calculate_max_and_min([10, 5.1, 0, -2, 31, 55, 70, -10, 200, -55.55])
-# )
+print(
+     "\nResult: ", calculate_max_and_min([10, 5.1, 0, -2, 31, 55, 70, -10, 200, -55.55])
+)

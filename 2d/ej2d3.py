@@ -51,12 +51,14 @@ Exemples:
 """
 
 
-def division_list(list_numbers: List, number: int) -> List[float]:
+def division_list(list_numbers: List, scalar_number: float) -> List[float]:
     result = []
+    if not isinstance(scalar_number, (float, int, complex)):
+        raise IndexError(f"Value {scalar_number} is not numeric.")
     for number_in_list in list_numbers:
-        if not isinstance(number_in_list, str):
+        if not isinstance(number_in_list, (float, int, complex)):
             raise IndexError(f"Value {number_in_list} is not numeric.")
-        result.append(number_in_list)
+        result.append(number_in_list / scalar_number)
     return result
 
 
@@ -65,4 +67,4 @@ scalar_number = "4.0"
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
-# print(division_list(list_numbers, scalar_number))
+print(division_list(list_numbers, scalar_number))
