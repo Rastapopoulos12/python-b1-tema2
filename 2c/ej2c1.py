@@ -50,12 +50,17 @@ Exemple:
 
 
 def convert_to_integer(string):
-    # Write here your code
+    try:
+        entero = int(string)
+    except ValueError:
+        entero = "The string cannot be converted to an integer"
+    except Exception as error:
+        entero = f"An unexpected error has occurred: {error}"
+    return entero
     pass
-
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
-# print(convert_to_integer("123"))
-# print(convert_to_integer(["3.14"]))
-# print(convert_to_integer("foo"))
+print(convert_to_integer("123"))
+print(convert_to_integer(["3.14"]))
+print(convert_to_integer("foo"))

@@ -55,12 +55,18 @@ Exemple:
 
 
 def get_element_from_list(items_list, index) -> str:
-    # Write here your code
+    try:
+        result = items_list[index]
+    except IndexError:
+        result = "The specified index is out of the items_list's range"
+    except Exception as error:
+        result = f"An unexpected error has occurred: {error}"
+    return result
     pass
 
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
 
-# print(get_element_from_list(["Pencil", "Pen", "Eraser", "Notebook", "Ruler"], 3))
-# print(get_element_from_list(["Pencil", "Pen", "Eraser", "Notebook", "Ruler"], 5))
+print(get_element_from_list(["Pencil", "Pen", "Eraser", "Notebook", "Ruler"], 3))
+print(get_element_from_list(["Pencil", "Pen", "Eraser", "Notebook", "Ruler"], 5))

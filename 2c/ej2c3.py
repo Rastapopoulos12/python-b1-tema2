@@ -66,19 +66,44 @@ Exemple:
 """
 
 
+"""
+Aquí calculamos el factorial de un número entero. He tenido
+algunas dificultades haciendo que el programa capturase
+correctamente excepciones de tipo, así que he hecho un
+check muy rupestre al principio. Normalmente usaría isinstance()
+para asegurarme de que el input sea entero, pero he visto que
+no funcionaba siempre, así que he escrito uno que comprueba si
+el tipo de "number" es el mismo que el de "int(number)".
+"""
+
 def factorial(number: int):
+    if type(int(number)) != type(number):
+        raise TypeError("Factorial of a " \
+                        "noninteger number cannot be calculated.")
     if number < 0:
-        raise ValueError("Factorial of a negative number cannot be calculated.")
+        raise ValueError("Factorial of a " \
+                        "negative number cannot be calculated.")
     if number == 0:
         return 1
     return number * factorial(number - 1)
 
 
+"""
+Aquí calculamos todo el resto, capturando demás excepciones
+que puedan ocurrir.
+"""
+
+
 def calculate_factorial(number: int):
-    # Write here your code
+    try:
+        result = factorial(number)
+    except Exception as error:
+        result = f"An unexpected error has occurred: {error}"     
+    return result
     pass
+    
 
 # Si quieres probar tu código, descomenta las siguientes líneas y ejecuta el script
 # Si vols provar el teu codi, descomenta les línies següents i executa l'script
 
-# calculate_factorial(5)
+print(calculate_factorial(5))
